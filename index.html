@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AI Analyser Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_v2.css">
+</head>
+<body>
+    <div class="app-shell">
+        <div class="hud-background"></div>
+        <div class="grid-overlay"></div>
+
+        <!-- Top Bar (Stationary) -->
+        <div class="controller-bar">
+            <div class="system-status">
+                <span class="brand-title">AI ANALYSER HUB</span>
+                <span class="bar-sub">// GLOBAL BLOCKCHAINING</span>
+            </div>
+            <div class="bar-sub" style="color: var(--neon-green); opacity: 1; font-weight: 900;">SURVEILLANCE ACTIVE</div>
+        </div>
+
+        <!-- Scrollable Content Area -->
+        <div class="main-scroll-area">
+            <div class="dashboard-container">
+
+                <!-- PROFILE SECTION -->
+                <div class="left-pane">
+                    <div class="identity-info">
+                        <div class="avatar-frame">
+                            <div class="vector-silhouette"></div>
+                            <div class="scanner-sweep"></div>
+                        </div>
+                        <div>
+                            <div class="citizen-name">Nexus Writer</div>
+                            <div class="citizen-tag">#JRN-B14-X // VERIFIED</div>
+                        </div>
+                    </div>
+
+                    <ul class="public-details">
+                        <li>
+                            <span class="detail-label">REPUTATION</span>
+                            <span class="detail-value" id="stat-rep">94.2%</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">ACTIVE SLOTS</span>
+                            <span class="detail-value" id="stat-slots">0 / 5</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">STRIKES</span>
+                            <span class="detail-value" id="stat-strikes">0</span>
+                        </li>
+                        <li>
+                            <span class="detail-label">PUBLISHED</span>
+                            <span class="detail-value" id="stat-published">0</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- MAIN CONTENT -->
+                <div class="right-pane">
+                    <!-- TAB: ONGOING -->
+                    <div class="tab-content" id="tab-ongoing">
+                        <div class="work-list" id="ongoing-list">
+                            <!-- Cards injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: POSTED -->
+                    <div class="tab-content hidden" id="tab-posted">
+                        <div class="filter-bar">
+                            <button class="filter-pill active" data-filter="all">ALL</button>
+                            <button class="filter-pill" data-filter="owned">OWNED</button>
+                            <button class="filter-pill" data-filter="sold">SOLD</button>
+                            <button class="filter-pill" data-filter="acquired">ACQUIRED</button>
+                        </div>
+                        <div class="work-list" id="posted-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div> <!-- End Scroll Area -->
+
+        <!-- Floating Add Button (Stationary) -->
+        <button class="add-btn" id="btn-add-work">
+            <span class="add-icon">+</span>
+        </button>
+
+        <!-- Tab Bar (Stationary Bottom Nav) -->
+        <div class="tab-bar">
+            <button class="tab-btn active" data-tab="ongoing">ONGOING</button>
+            <button class="tab-btn" data-tab="posted">PORTFOLIO</button>
+        </div>
+
+        <!-- === MODALS === -->
+        
+        <!-- Add New Work -->
+        <div class="overlay hidden" id="modal-add">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <span>NEW WORK</span>
+                    <button class="modal-close" data-close="modal-add">✕</button>
+                </div>
+                <div class="path-grid">
+                    <div class="path-card" id="path-tease">
+                        <div class="path-icon">⏱</div>
+                        <div>
+                            <div class="path-title">TEASE & SCHEDULE</div>
+                            <div class="path-desc">System begins metadata collection immediately.</div>
+                        </div>
+                    </div>
+                    <div class="path-card" id="path-direct">
+                        <div class="path-icon">🔗</div>
+                        <div>
+                            <div class="path-title">DIRECT VERIFY</div>
+                            <div class="path-desc">Blockchain-verify and publish immediately.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tease Setup -->
+        <div class="overlay hidden" id="modal-tease">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <button class="modal-back" data-back="modal-tease" data-to="modal-add">←</button>
+                    <span>SCHEDULE</span>
+                    <button class="modal-close" data-close="modal-tease">✕</button>
+                </div>
+                <div class="form-stack">
+                    <div class="input-group">
+                        <label>WORK TITLE</label>
+                        <input type="text" id="tease-title" placeholder="e.g. The Silent Algorithm">
+                    </div>
+                    <div class="input-group">
+                        <label>BRIEF / SUBJECT</label>
+                        <textarea id="tease-brief" placeholder="Scope for metadata collection..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>DEADLINE</label>
+                        <select id="tease-timeframe">
+                            <option value="3600">1 Hour</option>
+                            <option value="604800" selected>7 Days</option>
+                            <option value="open">Open</option>
+                        </select>
+                    </div>
+                    <button class="execute-btn" id="submit-tease">BEGIN COLLECTION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Direct Post T&C -->
+        <div class="overlay hidden" id="modal-tnc">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <button class="modal-back" data-back="modal-tnc" data-to="modal-add">←</button>
+                    <span style="color: #ff3b30">MANDATORY</span>
+                    <button class="modal-close" data-close="modal-tnc">✕</button>
+                </div>
+                <div class="form-stack">
+                    <div class="input-group">
+                        <label>CONTENT PAYLOAD</label>
+                        <textarea id="direct-content" placeholder="Paste full article..."></textarea>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="agree-check">
+                        <label for="agree-check">I authorize surveillance binding.</label>
+                    </div>
+                    <button class="execute-btn" id="submit-direct" disabled>INITIATE VERIFICATION</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing -->
+        <div class="overlay hidden" id="modal-processing">
+            <div class="modal-box">
+                <div class="modal-header"><span>VERIFYING...</span></div>
+                <div class="processing-inner">
+                    <div class="spinner"></div>
+                    <div class="console-box" id="process-console"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Certificate -->
+        <div class="overlay hidden" id="modal-cert">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <span style="color: #00D26A">CERTIFICATE ISSUED</span>
+                    <button class="modal-close" data-close="modal-cert" id="cert-done-btn">✓</button>
+                </div>
+                <div class="form-stack">
+                    <div class="chart-box">
+                        <div class="detail-label">TOKEN ID</div>
+                        <div class="detail-value" id="cert-token" style="font-family: monospace;">—</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                        <div class="chart-box">
+                            <div class="detail-label">CREDIBILITY</div>
+                            <div class="detail-value" id="cert-cred" style="color: #00D26A;">—</div>
+                        </div>
+                        <div class="chart-box">
+                            <div class="detail-label">VALUE</div>
+                            <div class="detail-value" id="cert-market">—</div>
+                        </div>
+                    </div>
+                    <button class="execute-btn" onclick="alert('Syndicated.')">DISTRIBUTE ASSET</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert -->
+        <div class="overlay hidden" id="modal-alert">
+            <div class="modal-box">
+                <div class="modal-header" style="color: #ff3b30"><span id="alert-title">WARNING</span></div>
+                <div class="alert-body" id="alert-msg" style="font-weight: 900; margin-bottom: 20px;">—</div>
+                <button class="execute-btn" id="btn-alert-close">ACKNOWLEDGE</button>
+            </div>
+        </div>
+
+        <!-- Submit Existing -->
+        <div class="overlay hidden" id="modal-submit-existing">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <span id="submit-existing-title">SUBMIT</span>
+                    <button class="modal-close" data-close="modal-submit-existing">✕</button>
+                </div>
+                <div class="form-stack">
+                    <div class="input-group">
+                        <label>FINAL CONTENT</label>
+                        <textarea id="existing-content" placeholder="Paste final payload..."></textarea>
+                    </div>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="agree-existing">
+                        <label for="agree-existing">Authorize surveillance binding.</label>
+                    </div>
+                    <button class="execute-btn" id="submit-existing-btn" disabled>VERIFY & PUBLISH</button>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End App Shell -->
+
+    <script src="app.js"></script>
+</body>
+</html>
